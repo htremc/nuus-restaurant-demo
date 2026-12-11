@@ -1,0 +1,9 @@
+Todo de Poly Haven (https://polyhaven.com), licencia CC0. Bajado el 10-dic-2026 con OK del CEO.
+hdri/small_harbour_sunset
+hdri/illovo_beach_balcony
+hdri/warm_restaurant
+modelos/dining_chair_02
+modelos/dining_table
+modelos/wine_bottles_01
+modelos/brass_pan_01
+modelos/modern_ceiling_lamp_01

@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuus Restaurant × COMPOUND · Demo para Click Lab</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+@property --c1{syntax:'<color>';inherits:false;initial-value:rgba(217,178,106,.18)}
+@property --c2{syntax:'<color>';inherits:false;initial-value:rgba(63,134,191,.16)}
+:root{
+  --tinta:#14100C; --tinta2:#1F1912; --hueso:#F4EEE4; --oro:#D9B26A; --oro2:#B8904A;
+  --mar:#4F93C9; --mar2:#22557F; --arena:#E4D5BE; --marron:#8A744F; --marron2:#6A5842;
+  --wa:#D9FDD3; --wabg:#EFE7DC;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Libre Franklin","Segoe UI",sans-serif;
+  --chatf:"Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--tinta);color:var(--hueso);font-family:var(--body);overflow:hidden}
+button{font-family:var(--body)}
+#bg{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(60% 70% at 85% 30%, var(--c1), transparent 62%),
+  radial-gradient(55% 65% at 8% 95%, var(--c2), transparent 62%),
+  radial-gradient(40% 50% at 50% 0%, rgba(228,213,190,.06), transparent 60%), var(--tinta);
+  transition:--c1 1.3s ease, --c2 1.3s ease}
+#grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+#deck{--mx:0;--my:0;position:relative;z-index:3;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+section.slide{height:100vh;scroll-snap-align:start;display:grid;align-items:center;overflow:hidden;
+  padding:min(9vh,64px) clamp(20px,6vw,96px) min(7vh,52px);position:relative}
+.two{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,64px)}
+section.two:has(.duo){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.copy{position:relative;z-index:2;min-width:0}
+/* palabra gigante de fondo */
+.bigword{position:absolute;z-index:0;left:0;top:50%;white-space:nowrap;pointer-events:none;font-family:var(--display);font-style:italic;font-weight:600;
+  font-size:min(24vw,44vh);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(244,238,228,.07);
+  translate:calc(var(--mx) * -40px) calc(-50% + var(--my) * -20px);animation:drift 38s linear infinite alternate}
+@keyframes drift{from{transform:translateX(2%)}to{transform:translateX(-38%)}}
+/* barra superior */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:12;background:rgba(244,238,228,.06)}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--mar));transition:width .5s ease}
+#top{position:fixed;top:12px;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;pointer-events:none}
+#top .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.12em;font-size:.72rem;text-transform:uppercase}
+#top .brand img{height:34px;display:block}
+#top .x{opacity:.55;font-weight:500}
+#top .cmp{color:var(--arena)}
+#top .for{font-weight:600;letter-spacing:.08em;font-size:.62rem;color:var(--hueso);opacity:.7;border:1px solid rgba(244,238,228,.25);border-radius:999px;padding:4px 9px;margin-left:4px}
+.pot{justify-self:center;display:flex;align-items:center;gap:10px;background:rgba(20,16,12,.72);backdrop-filter:blur(6px);border:1px solid rgba(244,238,228,.18);border-radius:999px;padding:6px 8px 6px 14px;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:transform .35s cubic-bezier(.3,1.6,.5,1),border-color .4s}
+.pot b{font-size:.85rem;letter-spacing:0;background:var(--oro);color:var(--tinta);border-radius:999px;padding:3px 11px;font-variant-numeric:tabular-nums}
+.pot.hit{transform:scale(1.12);border-color:var(--oro)}
+.ctrl{justify-self:end;display:flex;gap:8px;pointer-events:auto}
+.ctrl button{background:rgba(20,16,12,.6);color:var(--hueso);border:1px solid rgba(244,238,228,.25);border-radius:999px;padding:6px 12px;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.ctrl button:hover{border-color:var(--oro);color:var(--oro)}
+.ctrl button.on{background:var(--oro);color:var(--tinta);border-color:var(--oro)}
+.ctrl button:focus-visible,#dots button:focus-visible,.cta:focus-visible{outline:3px solid var(--arena);outline-offset:3px}
+/* puntos de navegación */
+#dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:9px}
+#dots button{position:relative;width:11px;height:11px;border-radius:50%;border:2px solid var(--hueso);background:transparent;opacity:.45;cursor:pointer;padding:0;transition:all .3s}
+#dots button.on{background:var(--oro);border-color:var(--oro);opacity:1;transform:scale(1.35)}
+#dots button span{position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--hueso);color:var(--tinta);padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:all .2s}
+#dots button:hover span{opacity:1;transform:translateY(-50%)}
+/* tipografía */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:clamp(.64rem,1.5vh,.76rem);letter-spacing:.2em;text-transform:uppercase;color:var(--arena)}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mar);box-shadow:0 0 0 4px rgba(79,147,201,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(79,147,201,0)}}
+h1,h2{font-family:var(--display);font-weight:600;font-variant-numeric:lining-nums;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:min(6vw,11vh);margin:14px 0 18px}
+h2{font-size:min(4.6vw,8vh);margin:12px 0 14px}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--oro);position:relative;display:inline-block}
+.lead{font-size:clamp(.9rem,2.2vh,1.08rem);line-height:1.55;max-width:48ch;opacity:.9}
+.tagline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.chip{white-space:nowrap;font-size:clamp(.64rem,1.5vh,.74rem);font-weight:600;letter-spacing:.02em;padding:7px 12px;border-radius:999px;border:1px solid rgba(244,238,228,.3);background:rgba(31,25,18,.8)}
+.chip.g{background:var(--oro);color:var(--tinta);border-color:var(--oro)}
+.chip.o{background:transparent;color:var(--arena);border-color:var(--arena)}
+.chip.sea{background:transparent;color:#9cc6ea;border-color:#6fa7d6}
+/* entradas animadas */
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.18em .03em .07em;margin:-.18em -.03em -.07em}
+.w>span{display:inline-block;transform:translateY(112%) rotate(5deg);transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.slide.in .w>span{transform:none}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .75s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--d,0) * 90ms + 280ms)}
+.slide.in .rv{opacity:1;transform:none}
+.enter{opacity:0;transform:translateX(90px) rotate(5deg) scale(.94);transition:opacity .8s ease .15s,transform 1.1s cubic-bezier(.2,.9,.2,1) .15s}
+.slide.in .enter{opacity:1;transform:none}
+.float{animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+/* contador */
+.win{margin-top:min(3.4vh,26px);display:flex;align-items:center;gap:16px}
+.win .box{position:relative;background:var(--hueso);color:var(--tinta);border-radius:16px;padding:10px 18px;box-shadow:0 14px 34px -16px rgba(0,0,0,.8);transition:transform .45s cubic-bezier(.3,1.7,.5,1),box-shadow .4s}
+.win.done .box{transform:scale(1.06);box-shadow:0 0 0 5px rgba(217,178,106,.25),0 0 46px rgba(217,178,106,.35)}
+.win .n{font-family:var(--display);font-weight:700;font-size:min(4.6vw,7.4vh);line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.win .l{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.win .side{font-size:.84rem;max-width:24ch;opacity:.8;line-height:1.4}
+/* móvil de WhatsApp */
+.stage{display:grid;place-items:center;perspective:1400px;min-width:0;position:relative;z-index:2}
+.phone{--ry:-10deg;--rx:4deg;width:min(300px,44vh);height:min(610px,84vh);border-radius:44px;background:#0d0b09;padding:11px;position:relative;min-width:0;
+  box-shadow:0 0 0 2px #3a332c,0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(217,178,106,.18);
+  transform:rotateY(var(--ry)) rotateX(var(--rx));transition:transform .25s ease-out;transform-style:preserve-3d}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#000;z-index:8}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--wabg);display:flex;flex-direction:column;position:relative;font-family:var(--chatf);color:#111}
+.screen::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.2) 50%,transparent 62%);transform:translateX(-130%);animation:glare 7s ease-in-out infinite}
+@keyframes glare{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.wa-head{background:#F7F3EE;padding:46px 12px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e3d9cd}
+.wa-head>div:last-child{min-width:0}
+.wa-head .back{font-size:20px;color:#1F8F5A}
+.wa-head .av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;background:var(--marron)}
+.wa-head .av img{width:100%;height:100%;object-fit:cover;display:block}
+.wa-head .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.wa-head .nm .ok{width:14px;height:14px;border-radius:50%;background:#1DAA61;color:#fff;font-size:9px;display:grid;place-items:center;flex:none}
+.wa-head .st{font-size:11px;color:#6b6b6b;transition:color .2s}
+.wa-head .st.typ{color:#1DAA61;font-weight:600}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;scrollbar-width:none;
+  background-image:radial-gradient(rgba(106,88,66,.07) 1.2px, transparent 1.3px);background-size:16px 16px}
+.chat::-webkit-scrollbar{display:none}
+.chat > *{flex-shrink:0}
+.wa-foot{background:#F7F3EE;padding:8px 10px 18px;display:flex;gap:8px;align-items:center}
+.wa-foot .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:12px;color:#999}
+.wa-foot .mic{width:34px;height:34px;border-radius:50%;background:#1DAA61;display:grid;place-items:center;color:#fff;font-size:15px}
+.b{max-width:84%;padding:7px 10px 18px;border-radius:10px;font-size:12.6px;line-height:1.38;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:pop .32s cubic-bezier(.3,1.5,.5,1) both;white-space:pre-line}
+.b .t{position:absolute;right:8px;bottom:3px;font-size:9.5px;color:#7a7a7a}
+.b.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.b.out{align-self:flex-end;background:var(--wa);border-top-right-radius:2px}
+.b.out .t::after{content:" ✓✓";color:#34B7F1}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.92)}}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px;animation:pop .2s both}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9a9a9a;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{30%{transform:translateY(-4px);background:#555}}
+.sys{align-self:center;background:#FFF5C4;color:#5b4a00;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;animation:pop .3s both;text-align:center;max-width:92%}
+.sys.pay{background:#1DAA61;color:#fff;font-size:12px;padding:7px 12px;animation:pop .3s both,glow 1.4s .3s 2}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(29,170,97,.25)}}
+.sys.team{background:var(--marron2);color:#fff}
+.sys.day{background:rgba(225,215,200,.95);color:#4a4036;font-weight:600}
+.card{align-self:flex-start;width:84%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:pop .35s both}
+.card img{width:100%;height:104px;object-fit:cover;display:block;background:#ece8e3}
+.card .cb{padding:8px 10px}
+.card .ck{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--marron)}
+.card .ct{font-weight:700;font-size:12.5px}
+.card .cs{font-size:11px;color:#555;margin-top:2px;white-space:pre-line;line-height:1.35}
+.card .cp{font-weight:700;font-size:12.5px;margin-top:5px}
+.card ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:4px}
+.card li{display:flex;justify-content:space-between;gap:8px;font-size:11.3px;line-height:1.3;color:#222}
+.card li::before{content:"·";color:var(--marron);font-weight:700}
+.card li span{flex:1}
+.card li b{white-space:nowrap;font-weight:700}
+.card .btn{display:block;text-align:center;border-top:1px solid #eee;padding:8px;color:#0A7CFF;font-weight:600;font-size:12.3px}
+.card .btn.go{animation:press 1.2s .5s both}
+.card .btn.alt{color:#6b6b6b;font-weight:500}
+@keyframes press{40%{background:#e8f2ff}60%{background:#cfe4ff}100%{background:transparent}}
+.notif{position:absolute;left:10px;right:10px;top:44px;z-index:7;background:rgba(250,248,244,.97);backdrop-filter:blur(8px);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(-220%);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.notif.show{transform:translateY(0);opacity:1}
+.notif .ic{width:30px;height:30px;border-radius:8px;background:#1DAA61;display:grid;place-items:center;color:#fff;font-size:16px;flex:none}
+.notif .tx{font-size:11.5px;line-height:1.3}.notif .tx b{display:block;font-size:12px}
+/* escenas con tarjeta + móvil */
+.duo{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);justify-content:center}
+.side-card{width:min(238px,33vh);flex:none;background:var(--hueso);color:#1d1712;border-radius:18px;box-shadow:0 16px 34px -14px rgba(0,0,0,.8);position:relative;overflow:hidden}
+.side-card .tt{display:block;line-height:1.3;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--marron)}
+/* el formulario de hoy (reserva) */
+.webform{transform:rotate(-2deg)}
+.webform .wh{background:var(--marron);color:#fff;padding:9px 12px;display:flex;align-items:center;gap:9px;font-weight:600;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+.webform .wh img{height:28px}
+.webform .wh span{min-width:0;overflow-wrap:anywhere}
+.webform .dom{font-style:normal}
+.webform .wb{padding:11px 13px 13px}
+.webform .q{font-variant-numeric:lining-nums;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.06rem;line-height:1.18;margin:6px 0 8px}
+.webform .fl{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.webform .fl span{font-size:.56rem;color:#8b7d6c;background:#ebe3d6;border-radius:5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.webform .rule{font-size:.6rem;color:#9a4a22;font-weight:600;margin-top:8px;line-height:1.35}
+.webform .clock{margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#ece3d5;border-radius:10px;padding:7px 10px;font-weight:600;font-size:.62rem;transition:opacity .5s}
+.webform .clock b{font-family:var(--display);font-size:1.25rem;line-height:1;white-space:nowrap;font-variant-numeric:lining-nums}
+.webform .clock.now{background:#1DAA61;color:#fff;max-height:0;opacity:0;padding:0 10px;margin-top:0;overflow:hidden;transition:all .6s cubic-bezier(.3,1.4,.5,1)}
+.webform.done .clock.old{opacity:.4;text-decoration:line-through}
+.webform.done .clock.now{max-height:70px;opacity:1;padding:7px 10px;margin-top:7px}
+/* la carta (sin gluten) */
+.carta{border-radius:6px;padding:15px 15px 13px;transform:rotate(-2deg);background:#FBF7F0}
+.carta::before{content:"";position:absolute;inset:6px;border:1px solid rgba(138,116,79,.35);border-radius:3px;pointer-events:none}
+.carta .tt{text-align:center}
+.carta h4{font-family:var(--display);text-align:center;font-size:1.3rem;font-weight:600;margin:1px 0 9px;line-height:1}
+.carta ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.carta li{display:flex;justify-content:space-between;gap:8px;font-size:.68rem;line-height:1.25;padding:3px 5px;border-radius:6px;transition:background .4s,box-shadow .4s}
+.carta li b{white-space:nowrap;font-weight:600}
+.carta li.gf.on{background:rgba(217,178,106,.35);box-shadow:inset 3px 0 0 var(--oro2)}
+.carta li.gf.on span::after{content:" ✓";color:#1F7A4F;font-weight:700}
+.carta .sub{font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#9b8b75;margin:4px 0 0}
+.carta .warn{font-family:var(--display);font-style:italic;font-size:.82rem;line-height:1.25;border-top:1px dashed rgba(138,116,79,.5);padding-top:8px;margin-top:9px;opacity:.35;transition:opacity .5s}
+.carta .warn small{display:block;font-family:var(--body);font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a4a22;margin-top:5px;opacity:0;transition:opacity .5s}
+.carta.done .warn{opacity:1}.carta.done .warn small{opacity:1}
+/* resumen para el equipo (grupo y queja) */
+.ticket{width:min(272px,38vh);padding:14px 14px 13px;transform:rotate(-2deg)}
+.ticket h4{font-family:var(--display);font-size:1.18rem;font-weight:600;margin:2px 0 9px;line-height:1.05}
+.ticket ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.ticket li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px;font-size:.68rem;line-height:1.3;opacity:.12;transition:opacity .45s,transform .45s;transform:translateX(8px)}
+.ticket li.show{opacity:1;transform:none}
+.ticket li b{font-weight:700;color:#8a7a64;font-size:.55rem;text-transform:uppercase;letter-spacing:.07em;padding-top:2px}
+.ticket li.warn span{color:#9a4a22;font-weight:600}
+.ticket .sent{margin-top:10px;text-align:center;border-radius:999px;padding:7px;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#e6ddcf;color:#8a7a64;transition:all .5s}
+.ticket.done .sent{background:#1DAA61;color:#fff}
+.ticket .never{margin-top:8px;font-size:.58rem;line-height:1.35;color:#7a6a55;text-align:center}
+/* idiomas */
+.langs{padding:14px 14px 12px;transform:rotate(-2deg)}
+.langs .tt{margin-bottom:10px;display:block}
+.langs ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.langs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 9px;align-items:start;opacity:0;transform:translateX(16px);transition:opacity .4s,transform .5s}
+.langs li.show{opacity:1;transform:none}
+.langs li b{grid-row:span 2;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#1d1712;color:var(--hueso);border-radius:6px;padding:4px 6px}
+.langs li.now b{background:var(--mar2)}
+.langs .q{font-size:.72rem;font-weight:600;line-height:1.3}
+.langs .a{font-size:.66rem;line-height:1.35;color:#1F7A4F}
+.langs li.now .a{color:var(--mar2);font-weight:600}
+/* panel */
+.dash{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.dash .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.tile{grid-column:span 3;background:var(--hueso);color:var(--tinta);border-radius:16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.75);padding:13px 16px;min-width:0}
+.tile .k{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.62}
+.tile .v{font-family:var(--display);font-weight:700;font-size:min(3.6vw,6.2vh);line-height:1;margin-top:5px;font-variant-numeric:lining-nums tabular-nums}
+.tile .s{font-size:.7rem;font-weight:600;margin-top:4px;color:#1F7A4F}
+.tile.hi{background:var(--oro)}
+.panel{grid-column:span 4;background:rgba(31,25,18,.86);border:1px solid #3a3129;border-radius:16px;padding:13px 15px;min-width:0;height:min(46vh,350px);display:flex;flex-direction:column;overflow:hidden}
+.panel h3{font-family:var(--display);font-weight:600;font-size:1.22rem;margin-bottom:9px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.05}
+.panel h3 span{font-family:var(--body);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--arena);white-space:nowrap}
+.panel h3 span.cl{background:var(--mar2);color:#fff;border-radius:999px;padding:3px 8px}
+.res{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.res li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;background:rgba(244,238,228,.06);border-radius:10px;padding:6px 10px;animation:slidein .5s backwards}
+.res li .h{grid-row:span 2;font-weight:700;font-size:.66rem;color:var(--oro);white-space:nowrap;align-self:center;min-width:6.6em}
+.res li .p{font-size:.74rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res li .n{font-size:.64rem;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res li.w .n{color:#f0b48a;opacity:1}
+@keyframes slidein{from{opacity:0;transform:translateX(30px)}}
+.faq{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px}
+.faq li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:.72rem;align-items:center}
+.faq li b{font-weight:700;color:var(--oro);font-size:.7rem}
+.faq li i{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(244,238,228,.08);overflow:hidden;display:block}
+.faq li i::after{content:"";display:block;height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--oro2),var(--oro));border-radius:99px;transition:width 1.1s cubic-bezier(.3,1.2,.5,1)}
+.faq li.gap i::after{background:linear-gradient(90deg,var(--mar2),var(--mar))}
+.falta{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px}
+.falta li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:.72rem;line-height:1.3;background:rgba(79,147,201,.1);border:1px solid rgba(79,147,201,.25);border-radius:10px;padding:6px 9px;animation:slidein .5s backwards}
+.falta li::before{content:"＋";color:#8fc1ea;font-weight:700}
+.falta li small{display:block;font-size:.62rem;opacity:.65}
+.note{font-size:.66rem;opacity:.55;letter-spacing:.04em}
+/* portada y cierre */
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:700;background:var(--hueso);color:var(--tinta);border:0;padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(0,0,0,.75);cursor:pointer;font-size:.92rem;letter-spacing:.01em;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(0,0,0,.8)}
+a.cta{text-decoration:none}
+.endrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}
+.endrow .cta.web{margin:0;padding:8px 16px;font-size:.78rem;flex:none}
+.endrow .fine{margin:0;flex:1 1 220px;max-width:46ch}
+.fine{font-size:.68rem;opacity:.5;margin-top:16px;max-width:62ch;line-height:1.45}
+.seal{position:absolute;width:min(150px,22vh);height:min(150px,22vh);display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.seal text{fill:var(--hueso);font-family:var(--body);font-weight:600;font-size:14.5px;letter-spacing:2px}
+.seal .core{width:50%;aspect-ratio:1;border-radius:50%;background:var(--marron);color:var(--hueso);box-shadow:0 14px 30px -14px rgba(0,0,0,.75);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;font-size:min(1.45rem,3.3vh);line-height:.9;font-variant-numeric:lining-nums}
+.seal .core small{display:block;font-family:var(--body);font-weight:700;font-size:.38em;letter-spacing:.08em;margin-top:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ticker{position:absolute;left:-3%;right:-3%;bottom:16px;z-index:1;background:var(--arena);color:var(--tinta);transform:rotate(-1deg);overflow:hidden}
+.tk{display:flex;width:max-content;animation:mq 30s linear infinite}
+.tk span{font-weight:600;font-size:clamp(.74rem,2vh,.96rem);letter-spacing:.14em;padding:7px 0;white-space:pre}
+@keyframes mq{to{transform:translateX(-50%)}}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;max-width:660px}
+.list div{background:rgba(31,25,18,.86);border:1px solid #3a3129;border-radius:16px;padding:10px 14px;font-weight:500;font-size:.84rem;display:flex;gap:12px;align-items:center;line-height:1.3}
+.list div b{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--oro);line-height:1;white-space:nowrap;font-variant-numeric:lining-nums;min-width:2.1em}
+.win.big .n{font-size:min(4.8vw,7.8vh)}
+.burst{position:fixed;width:14px;height:10px;border-radius:50%;z-index:20;pointer-events:none}
+.replay{position:absolute;bottom:16px;left:clamp(20px,6vw,96px);z-index:4;font-size:.66rem;opacity:.5;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;color:var(--hueso);cursor:pointer}
+.replay:hover{opacity:1}
+section[data-scene="fin"]{padding-bottom:84px}
+section[data-scene="fin"] h2{font-size:min(4.2vw,7vh)}
+section[data-scene="hero"]{padding-bottom:76px}
+@media (max-height:860px){ section[data-scene="fin"] .list{margin-top:12px;gap:8px} section[data-scene="fin"] .win{margin-top:14px} }
+@media (max-height:760px){
+  section.slide{padding-top:62px}
+  h2{font-size:min(4.2vw,7vh)}
+  .lead{font-size:.88rem}
+  .win{margin-top:14px}
+  .win .n{font-size:min(4.2vw,6.6vh)}
+  .tagline{margin-top:10px}
+  section[data-scene="fin"] h2{font-size:min(3.8vw,6.2vh);margin:8px 0 10px}
+  section[data-scene="fin"] .win.big .n{font-size:min(4.4vw,7vh)}
+  section[data-scene="fin"] .win .side{display:none}
+  .list{gap:8px;margin-top:12px}
+  .list div{padding:7px 12px;font-size:.78rem}
+  .list div b{font-size:1.4rem}
+  .fine{margin-top:10px}
+  .ticker{bottom:10px}
+  .panel{height:min(46vh,330px)}
+}
+@media (max-height:640px) and (min-aspect-ratio:1/1){ section[data-scene="fin"] .list div{padding:6px 10px} section[data-scene="fin"] .endrow{margin-top:10px;gap:6px 14px} section[data-scene="fin"] .endrow .fine{font-size:.6rem} }
+/* portada y cierre: collage de fotos reales de Nuus */
+.collage{position:relative;align-self:stretch;z-index:2;min-height:0}
+.ph{position:absolute;margin:0;border-radius:20px;overflow:hidden;background:#2a2219;box-shadow:0 30px 60px -24px rgba(0,0,0,.85);opacity:0;
+  transform:translate(calc(var(--mx) * var(--k)), calc(46px + var(--my) * var(--k))) rotate(var(--r)) scale(.96);
+  transition:opacity .9s ease var(--dl,0s),transform 1.2s cubic-bezier(.2,.9,.2,1) var(--dl,0s)}
+.slide.in .ph{opacity:1;transform:translate(calc(var(--mx) * var(--k)), calc(var(--my) * var(--k))) rotate(var(--r))}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;left:10px;bottom:9px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(20,16,12,.7);backdrop-filter:blur(4px);padding:4px 8px;border-radius:999px}
+.ph.p1{left:0;top:12%;width:50%;height:62%;--r:-3deg;--k:22px;--dl:.1s}
+.ph.p2{right:2%;top:2%;width:44%;height:44%;--r:3deg;--k:-28px;--dl:.25s}
+.ph.p3{right:8%;bottom:8%;width:46%;height:42%;--r:-1.5deg;--k:34px;--dl:.4s}
+.collage .seal{left:1%;bottom:0;z-index:3}
+
+/* ===== MÓVIL (vertical): cada escena cabe ENTERA en una pantalla ===== */
+@media (max-width:860px) and (max-aspect-ratio:1/1){
+  #deck{height:100vh;height:100dvh}
+  section.slide{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:10px;padding:56px 16px 30px}
+  section[data-scene="hero"],section[data-scene="fin"]{padding-bottom:64px}
+  #dots,.pot,.seal,#bFs,#top .for{display:none}
+  #top{top:10px;left:16px;right:16px;display:flex;justify-content:space-between;gap:10px}
+  #top .brand{gap:8px;font-size:.64rem}
+  #top .brand img{height:30px}
+  .ctrl button{padding:5px 10px;font-size:.58rem}
+  .eyebrow{font-size:.58rem;letter-spacing:.12em;gap:8px}
+  .eyebrow::before{width:7px;height:7px}
+  h1{font-size:clamp(1.8rem,9.4vw,2.6rem);margin:10px 0 12px}
+  h2,section[data-scene="fin"] h2{font-size:clamp(1.45rem,7.4vw,2rem);margin:8px 0 10px}
+  .lead{font-size:.84rem;line-height:1.45}
+  .chip{font-size:.58rem;padding:4px 9px}
+  .win{margin-top:12px;gap:12px}
+  .win .box{padding:6px 12px;border-radius:13px}
+  .win .n{font-size:1.5rem}
+  .win .l{font-size:.55rem}
+  .win .side{font-size:.72rem}
+  .cta{margin-top:14px;padding:11px 18px;font-size:.84rem}
+  .fine{font-size:.6rem;margin-top:12px}
+  .replay{left:auto;right:12px;bottom:7px;font-size:.58rem}
+  .ticker{bottom:12px}
+  .tk span{font-size:.7rem;padding:5px 0}
+  /* escenas con el móvil: título y cifra arriba, el móvil ocupa el resto */
+  section:has(.duo) .copy{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"eb eb" "h h" "le le" "wi tg";column-gap:14px;align-items:center}
+  section:has(.duo) .copy>.eyebrow{grid-area:eb;justify-self:start}
+  section:has(.duo) .copy>h2{grid-area:h}
+  section:has(.duo) .copy>.lead{grid-area:le;display:none;margin-bottom:4px}
+  section:has(.duo) .copy>.tagline{grid-area:tg;margin:0;flex-direction:column;align-items:flex-start;gap:6px}
+  section:has(.duo) .copy>.win{grid-area:wi;margin:4px 0 0}
+  section:has(.duo) .win .side{display:none}
+  .stage{flex:1 1 0;min-height:0;width:100%;container-type:size;perspective:900px}
+  .phone{--ry:-3deg;--rx:3deg;height:min(calc(100cqh - 14px),600px);width:auto;aspect-ratio:300/610;border-radius:32px;padding:8px}
+  .phone::before{top:13px;width:64px;height:17px;border-radius:10px}
+  .screen{border-radius:25px}
+  .wa-head{padding:34px 10px 8px;gap:8px}
+  .wa-head .nm{font-size:12px;line-height:1.15;white-space:normal}
+  .wa-head .back{display:none}
+  .notif{top:32px}
+  .card img{height:76px}
+  .duo{gap:10px}
+  .duo .phone{height:min(calc(100cqh - 14px),600px,calc((63cqw - 30px) * 2.033))}
+  .duo .b{font-size:11.3px}
+  .duo .card li,.duo .card .cs{font-size:10.4px}
+  .side-card{width:35cqw;border-radius:13px;transform:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.8)}
+  .side-card .tt{font-size:.44rem;letter-spacing:.08em}
+  .webform .wh{padding:6px 7px;gap:5px;font-size:.44rem;letter-spacing:.06em}
+  .webform .wh img{height:20px}
+  .webform .dom{display:none}
+  .webform .wb{padding:7px 7px 8px}
+  .webform .q{font-size:.74rem;margin:4px 0 6px}
+  .webform .fl{grid-template-columns:1fr;gap:3px}
+  .webform .fl span{font-size:.46rem;padding:2px 4px}
+  .webform .rule{font-size:.48rem;margin-top:6px}
+  .webform .clock{font-size:.46rem;padding:5px 6px;margin-top:6px;flex-direction:column;align-items:flex-start;gap:2px}
+  .webform .clock b{font-size:.92rem}
+  .webform.done .clock.now{padding:5px 6px;margin-top:5px}
+  .carta{padding:9px 8px 8px}
+  .carta::before{inset:3px}
+  .carta h4{font-size:.86rem;margin-bottom:6px}
+  .carta ul{gap:2px}
+  .carta li{font-size:.48rem;padding:2px 3px;gap:4px}
+  .carta .sub{font-size:.4rem}
+  .carta .warn{font-size:.56rem;padding-top:5px;margin-top:6px}
+  .carta .warn small{font-size:.42rem}
+  .ticket{padding:8px 8px 8px}
+  .ticket h4{font-size:.8rem;margin:1px 0 6px}
+  .ticket ul{gap:3px}
+  .ticket li{grid-template-columns:1fr;gap:0;font-size:.52rem;line-height:1.25}
+  .ticket li b{font-size:.4rem;padding-top:0}
+  .ticket .sent{font-size:.44rem;padding:5px 3px;margin-top:6px;letter-spacing:.04em}
+  .ticket .never{font-size:.44rem;margin-top:5px}
+  .langs{padding:9px 8px 8px}
+  .langs .tt{margin-bottom:7px}
+  .langs ul{gap:7px}
+  .langs li{gap:1px 5px}
+  .langs li b{font-size:.46rem;padding:2px 4px;border-radius:4px}
+  .langs .q{font-size:.54rem}
+  .langs .a{font-size:.5rem}
+  /* el panel */
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .dash .hd{gap:4px}
+  .tile{grid-column:span 1;padding:9px 11px;border-radius:13px}
+  .tile .k{font-size:.52rem;letter-spacing:.06em}
+  .tile .v{font-size:1.4rem;margin-top:3px}
+  .tile .s{font-size:.58rem}
+  .panel{grid-column:1/-1;height:auto;padding:10px 12px}
+  .panel h3{font-size:1rem;margin-bottom:7px}
+  .panel.pres{display:none}
+  .faq{gap:6px}
+  .faq li{font-size:.64rem}
+  .falta{gap:5px}
+  .falta li{font-size:.64rem;padding:5px 8px}
+  /* cierre */
+  section[data-scene="fin"] .win.big .n,.win.big .n{font-size:1.9rem}
+  .list{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:12px}
+  .list div{padding:7px 11px;font-size:.74rem;border-radius:12px}
+  .list div b{font-size:1.2rem;min-width:3em}
+  /* portada: el collage vive debajo del texto */
+  .collage{flex:1 1 0;min-height:0}
+  .ph{border-radius:14px}
+  .ph.p1{left:2%;top:4%;width:52%;height:88%}
+  .ph.p2{right:2%;top:0;width:43%;height:48%}
+  .ph.p3{right:5%;bottom:2%;width:42%;height:44%}
+  .ph figcaption{display:none}
+  section[data-scene="fin"] .collage{display:none}
+}
+@media (max-width:860px) and (max-aspect-ratio:1/1) and (min-height:800px){
+  section:has(.duo) .copy>.lead{display:block}
+}
+@media (max-width:860px) and (max-aspect-ratio:1/1) and (max-height:819px){
+  .panel.pfaq{display:none}
+}
+@media (max-width:860px) and (max-aspect-ratio:1/1) and (max-height:700px){
+  .wa-head .av{width:28px;height:28px}
+  .wa-head .nm{font-size:11px}
+  section[data-scene="hero"] .lead{font-size:.8rem}
+  section[data-scene="fin"] .list div:nth-child(n+3){display:none}
+}
+/* vista previa incrustada: va sola, como un vídeo */
+.preview .ctrl,.preview .replay{display:none}
+@media (prefers-reduced-motion:reduce){
+  #grain,.bigword,.float,.screen::after,.tk,.seal svg,.ph{animation:none}
+  .w>span,.rv,.enter{transition:none;transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="grain"></div>
+<div id="prog"><i></i></div>
+
+<header id="top">
+  <div class="brand"><img src="img/logo-blanco.png" alt="Nuus Restaurant"><span class="x">×</span><span class="cmp">COMPOUND</span><span class="for">para Click Lab</span></div>
+  <div class="pot" id="pot"><span>Captado en la demo</span><b id="potv">0,00 €</b></div>
+  <div class="ctrl"><button id="bAuto" title="Avanza solo escena a escena (A)">▶ Automático</button><button id="bFs" title="Pantalla completa (F)">⛶ Pantalla</button></div>
+</header>
+<nav id="dots" aria-label="Escenas"></nav>
+
+<main id="deck">
+
+<section class="slide two" data-scene="hero" data-name="Portada" data-c1="rgba(217,178,106,.20)" data-c2="rgba(63,134,191,.18)">
+  <div class="bigword" aria-hidden="true">Nuus ✺ Port de Mataró ✺ Nuus</div>
+  <div class="copy">
+    <span class="eyebrow rv" style="--d:0">Demo para Click Lab · Nuus Restaurant</span>
+    <h1>De búsqueda a reserva. <em>También a las 23:40.</em></h1>
+    <p class="lead rv" style="--d:3">Hoy, quien pide mesa en la web de Nuus lee «le contactaremos en 24 h para confirmar su reserva», y si es para el mismo día, no puede pedirla. Así lo resolvería un asistente con IA en WhatsApp y en la web, con la carta, los menús y las condiciones reales de Nuus.</p>
+    <div class="rv" style="--d:4"><button class="cta" data-go="1">Ver la demo →</button></div>
+    <p class="fine rv" style="--d:5">Ejemplo preparado por COMPOUND para Click Lab con la información pública de nuusrestaurant.com (10 de diciembre de 2026). No es un servicio oficial de Nuus Restaurant. Conversaciones, nombres y cifras de ejemplo; platos, precios, menús y condiciones, los que publica Nuus.</p>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <figure class="ph p1"><img src="img/comedor.jpg" alt=""><figcaption>Frente al Port de Mataró</figcaption></figure>
+    <figure class="ph p2"><img src="img/mesa.jpg" alt=""></figure>
+    <figure class="ph p3"><img src="img/plato.jpg" alt=""></figure>
+    <div class="seal rv" style="--d:6"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#circ">WHATSAPP OFICIAL ✺ CA · ES · EN · FR ✺ </textPath></text></svg><div class="core">24/7<small>ABIERTO</small></div></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk"><span>RESERVAS A CUALQUIER HORA ✺ RECORDATORIO EL DÍA ANTES ✺ ALÉRGENOS SIN INVENTAR ✺ GRUPOS Y NAVIDAD DE EMPRESA ✺ CA · ES · EN · FR ✺ LO DELICADO, A UNA PERSONA ✺ </span><span>RESERVAS A CUALQUIER HORA ✺ RECORDATORIO EL DÍA ANTES ✺ ALÉRGENOS SIN INVENTAR ✺ GRUPOS Y NAVIDAD DE EMPRESA ✺ CA · ES · EN · FR ✺ LO DELICADO, A UNA PERSONA ✺ </span></div></div>
+</section>
+
+<section class="slide two" data-scene="reserva" data-name="Reserva a las 23:40" data-c1="rgba(63,134,191,.22)" data-c2="rgba(217,178,106,.14)">
+  <div class="bigword" aria-hidden="true">23:40 ✺ 23:40 ✺ 23:40</div>
+  <div class="copy">
+    <span class="eyebrow rv" style="--d:0">Jueves · 23:40 · Nuus cerró a las 22:30</span>
+    <h2>Pide mesa a medianoche. <em>Reservada en un minuto.</em></h2>
+    <p class="lead rv" style="--d:3">Laura quiere comer el sábado con su familia. Por la web esperaría hasta 24 horas. Por WhatsApp, el asistente le cuenta el menú de fin de semana, le pide hora, personas, zona y alergias, y deja la mesa en el panel. El viernes le recuerda la reserva: menos plantones.</p>
+    <div class="tagline rv" style="--d:4"><span class="chip g">Reservas 24/7</span><span class="chip">Recordatorio el día antes</span></div>
+    <div class="win rv" style="--d:5"><div class="box"><div class="l">Mesa reservada</div><div class="n" data-to="140">+0,00 €</div></div><p class="side">Cuatro menús de fin de semana a 35 €, pedidos cuando nadie podía contestar.</p></div>
+  </div>
+  <div class="stage"><div class="enter duo">
+    <div class="side-card webform" id="wf">
+      <div class="wh"><img src="img/logo-blanco.png" alt=""><span>Reservar<i class="dom"> · nuusrestaurant.com</i></span></div>
+      <div class="wb">
+        <span class="tt">Hoy, en su web</span>
+        <p class="q">«Le contactaremos en 24h para confirmar su reserva.»</p>
+        <div class="fl"><span>Nombre y apellidos</span><span>Correo</span><span>Comida / Cena</span><span>Hora · Nº personas</span></div>
+        <p class="rule">«No se aceptarán peticiones para el mismo día.»</p>
+        <div class="clock old"><span>Respuesta por la web</span><b>hasta 24 h</b></div>
+        <div class="clock now"><span>Por WhatsApp, esta noche</span><b>1 minuto</b></div>
+      </div>
+    </div>
+    <div class="float"><div class="phone"><div class="screen"><div class="notif"></div><div class="wa-head"><span class="back">‹</span><div class="av"><img src="img/logo.jpg" alt=""></div><div><div class="nm">Nuus Restaurant <span class="ok">✓</span></div><div class="st">Cuenta de empresa</div></div></div><div class="chat"></div><div class="wa-foot"><div class="in">Mensaje</div><div class="mic">🎤</div></div></div></div></div>
+  </div></div>
+  <button class="replay" data-replay>↻ Repetir escena (R)</button>
+</section>
+
+<section class="slide two" data-scene="gluten" data-name="Sin gluten" data-c1="rgba(217,178,106,.22)" data-c2="rgba(106,88,66,.30)">
+  <div class="bigword" aria-hidden="true">Sin gluten ✺ Sin gluten</div>
+  <div class="copy">
+    <span class="eyebrow rv" style="--d:0">Viernes · 22:05 · una pregunta de alérgenos</span>
+    <h2>«¿Qué tenéis sin gluten?» <em>Sin inventar nada.</em></h2>
+    <p class="lead rv" style="--d:3">Marc viene el domingo con su pareja, que es celíaca. El asistente le dice lo que la carta de Nuus marca sin gluten. Como la carta no detalla alérgenos plato a plato, la duda concreta pasa a cocina, anotada en su reserva.</p>
+    <div class="tagline rv" style="--d:4"><span class="chip g">Alérgenos y dietas</span><span class="chip o">Lo no publicado, a cocina</span></div>
+    <div class="win rv" style="--d:5"><div class="box"><div class="l">Alérgenos inventados</div><div class="n" data-to="0" data-int="1" data-suf="">0</div></div><p class="side">Lo publicado, al momento. Lo demás, a una persona, con nombre y reserva.</p></div>
+  </div>
+  <div class="stage"><div class="enter duo">
+    <div class="side-card carta" id="carta">
+      <span class="tt">Carta Nuus 2025</span>
+      <h4>Sin gluten, según su carta</h4>
+      <ul>
+        <li><span>Ensalada de tomate, ventresca y boquerones</span><b>14,50</b></li>
+        <li><span>Calamares a la andaluza</span><b>13,00</b></li>
+        <li><span>Paella marinera</span><b>21,00</b></li>
+        <li class="gf"><span>Pan sin gluten</span><b>4,00</b></li>
+        <li class="gf"><span>Coulant de chocolate · opción sin gluten</span><b>8,10</b></li>
+        <li class="sub">Carta infantil</li>
+        <li class="gf"><span>Macarrones · hay sin gluten</span><b>10,00</b></li>
+      </ul>
+      <p class="warn">«Todos nuestros platos pueden contener alérgenos… consulte a nuestro personal.»<small>→ La duda concreta, a cocina</small></p>
+    </div>
+    <div class="float"><div class="phone"><div class="screen"><div class="notif"></div><div class="wa-head"><span class="back">‹</span><div class="av"><img src="img/logo.jpg" alt=""></div><div><div class="nm">Nuus Restaurant <span class="ok">✓</span></div><div class="st">Cuenta de empresa</div></div></div><div class="chat"></div><div class="wa-foot"><div class="in">Mensaje</div><div class="mic">🎤</div></div></div></div></div>
+  </div></div>
+  <button class="replay" data-replay>↻ Repetir escena (R)</button>
+</section>
+
+<section class="slide two" data-scene="grupo" data-name="Navidad de empresa" data-c1="rgba(217,178,106,.24)" data-c2="rgba(34,85,127,.30)">
+  <div class="bigword" aria-hidden="true">Nadal ✺ Navidad ✺ Nadal</div>
+  <div class="copy">
+    <span class="eyebrow rv" style="--d:0">Domingo · 22:15 · grupos abre el lunes a las 8:00</span>
+    <h2>La cena de Navidad de la empresa, <em>pedida un domingo.</em></h2>
+    <p class="lead rv" style="--d:3">Núria organiza la cena de su equipo. Convenciones y Banquetes atiende de lunes a viernes, de 8 a 16 h. El asistente le enseña los menús de empresa de Nuus, recoge fecha, personas, menú y dietas, y el lunes a primera hora el equipo lo tiene todo resumido.</p>
+    <div class="tagline rv" style="--d:4"><span class="chip g">Grupos y eventos</span><span class="chip">Navidad de empresa</span></div>
+    <div class="win rv" style="--d:5"><div class="box"><div class="l">Petición de grupo, lista</div><div class="n" data-to="1344">+0,00 €</div></div><p class="side">24 personas × Menú 2 a 56 €. La sala y el depósito del 25 % los confirma vuestro equipo.</p></div>
+  </div>
+  <div class="stage"><div class="enter duo">
+    <div class="side-card ticket" id="tkg">
+      <span class="tt">Para Convenciones y Banquetes</span>
+      <h4>Navidad de empresa</h4>
+      <ul>
+        <li><b>Contacto</b><span>Núria · por WhatsApp</span></li>
+        <li><b>Fecha</b><span>Martes 22 dic · cena, 21:00</span></li>
+        <li><b>Personas</b><span>24</span></li>
+        <li><b>Menú</b><span>Menú 2 · 56 € · sala privada 3 h</span></li>
+        <li class="warn"><b>Dietas</b><span>2 vegetarianos · 1 intolerancia a la lactosa → cocina</span></li>
+        <li><b>Pendiente</b><span>Reparto pescado / carne, antes del 15 dic</span></li>
+        <li><b>Valor</b><span>≈ 1.344 €</span></li>
+      </ul>
+      <div class="sent" data-a="Recogiendo los datos…" data-b="✓ En su bandeja el lunes a las 8:00">Recogiendo los datos…</div>
+    </div>
+    <div class="float"><div class="phone"><div class="screen"><div class="notif"></div><div class="wa-head"><span class="back">‹</span><div class="av"><img src="img/logo.jpg" alt=""></div><div><div class="nm">Nuus Restaurant <span class="ok">✓</span></div><div class="st">Cuenta de empresa</div></div></div><div class="chat"></div><div class="wa-foot"><div class="in">Mensaje</div><div class="mic">🎤</div></div></div></div></div>
+  </div></div>
+  <button class="replay" data-replay>↻ Repetir escena (R)</button>
+</section>
+
+<section class="slide two" data-scene="idiomas" data-name="En su idioma" data-c1="rgba(63,134,191,.24)" data-c2="rgba(217,178,106,.16)">
+  <div class="bigword" aria-hidden="true">CA ✺ ES ✺ EN ✺ FR ✺ CA ✺ ES</div>
+  <div class="copy">
+    <span class="eyebrow rv" style="--d:0">Martes · 18:10 · huésped del hotel, en inglés</span>
+    <h2>Escriben en su idioma. <em>Responde en el suyo.</em></h2>
+    <p class="lead rv" style="--d:3">La carta de Nuus ya está en catalán, castellano, francés e inglés; el asistente, también. Emma se aloja en el Atenea Port y quiere cenar hoy: la web no admite reservas para el mismo día. Aquí, mesa para esta noche y el 10 % para huéspedes que Nuus publica en sus menús.</p>
+    <div class="tagline rv" style="--d:4"><span class="chip g">CA · ES · EN · FR</span><span class="chip sea">Huéspedes del hotel</span></div>
+    <div class="win rv" style="--d:5"><div class="box"><div class="l">Mesa para hoy</div><div class="n" data-to="57.60">+0,00 €</div></div><p class="side">Dos menús del día a 32 €, menos el 10 % de huésped. Una reserva que la web no admite.</p></div>
+  </div>
+  <div class="stage"><div class="enter duo">
+    <div class="side-card langs"><span class="tt">Esta semana, en los mensajes de Nuus</span><ul>
+      <li><b>CA</b><span class="q">Teniu menú de cap de setmana?</span><span class="a">Sí: 35 €, amb pa i beguda (11-13 de desembre).</span></li>
+      <li><b>FR</b><span class="q">Vous avez une carte pour les enfants ?</span><span class="a">Oui ! Plats enfants de 9 à 11 €.</span></li>
+      <li><b>ES</b><span class="q">¿Cuánto cuesta la cena de Nochevieja?</span><span class="a">160 € por persona; se paga antes del 15 de diciembre.</span></li>
+      <li class="now"><b>EN</b><span class="q">Dinner tonight? We're hotel guests</span><span class="a">En directo, en el móvil →</span></li>
+    </ul></div>
+    <div class="float"><div class="phone"><div class="screen"><div class="notif"></div><div class="wa-head"><span class="back">‹</span><div class="av"><img src="img/logo.jpg" alt=""></div><div><div class="nm">Nuus Restaurant <span class="ok">✓</span></div><div class="st">Cuenta de empresa</div></div></div><div class="chat"></div><div class="wa-foot"><div class="in">Message</div><div class="mic">🎤</div></div></div></div></div>
+  </div></div>
+  <button class="replay" data-replay>↻ Repetir escena (R)</button>
+</section>
+
+<section class="slide two" data-scene="queja" data-name="A una persona" data-c1="rgba(106,88,66,.34)" data-c2="rgba(63,134,191,.16)">
+  <div class="bigword" aria-hidden="true">Persona ✺ Persona ✺ Persona</div>
+  <div class="copy">
+    <span class="eyebrow rv" style="--d:0">Domingo · 16:50 · algo ha salido mal</span>
+    <h2>Una queja no la contesta un robot. <em>Va a una persona.</em></h2>
+    <p class="lead rv" style="--d:3">El 95 % lo resuelve el asistente. El 5 % que importa de verdad, como una queja, va al responsable al momento y resumido. Sin discutir y sin prometer invitaciones que nadie ha decidido. Antes de que acabe en una reseña.</p>
+    <div class="tagline rv" style="--d:4"><span class="chip g">El 5 %, a una persona</span><span class="chip o">Antes de la reseña</span></div>
+    <div class="win rv" style="--d:5"><div class="box"><div class="l">Con el responsable en</div><div class="n" data-to="40" data-int="1" data-suf=" s">0 s</div></div><p class="side">Nuus tiene un 4,3 en Google: cada reseña cuenta.</p></div>
+  </div>
+  <div class="stage"><div class="enter duo">
+    <div class="side-card ticket" id="tkq">
+      <span class="tt">Para el responsable · prioridad alta</span>
+      <h4>Queja de servicio</h4>
+      <ul>
+        <li><b>Cliente</b><span>Jordi Puig · comida de hoy, 14:00</span></li>
+        <li><b>Mesa</b><span>6 personas</span></li>
+        <li class="warn"><b>Qué pasó</b><span>Arroz caldoso de bogavante tibio · casi 1 h de espera</span></li>
+        <li><b>Tono</b><span>Decepcionado · «otras veces, genial»</span></li>
+        <li><b>Sugerido</b><span>Que alguien del equipo le escriba hoy</span></li>
+      </ul>
+      <div class="sent" data-a="Preparando el resumen…" data-b="✓ En manos del responsable">Preparando el resumen…</div>
+      <p class="never">El asistente nunca discute ni promete invitaciones o descuentos que no hayáis decidido.</p>
+    </div>
+    <div class="float"><div class="phone"><div class="screen"><div class="notif"></div><div class="wa-head"><span class="back">‹</span><div class="av"><img src="img/logo.jpg" alt=""></div><div><div class="nm">Nuus Restaurant <span class="ok">✓</span></div><div class="st">Cuenta de empresa</div></div></div><div class="chat"></div><div class="wa-foot"><div class="in">Mensaje</div><div class="mic">🎤</div></div></div></div></div>
+  </div></div>
+  <button class="replay" data-replay>↻ Repetir escena (R)</button>
+</section>
+
+<section class="slide" data-scene="panel" data-name="El panel" data-c1="rgba(217,178,106,.16)" data-c2="rgba(63,134,191,.20)">
+  <div class="bigword" aria-hidden="true">Reservas ✺ Reservas ✺ Reservas</div>
+  <div class="dash">
+    <div class="hd">
+      <div><span class="eyebrow rv" style="--d:0">Lo que ven Nuus y Click Lab · una semana de diciembre</span><h2 style="margin-bottom:0">Todo, en un panel. <em>Y lo que falta, a la vista.</em></h2></div>
+      <p class="note rv" style="--d:2">Datos de ejemplo · lo que falta en la web, real (10-dic-2026)</p>
+    </div>
+    <div class="tile hi rv" style="--d:2"><div class="k">Conversaciones</div><div class="v" data-to="146" data-int="1" data-suf="">0</div><div class="s">por WhatsApp y en la web</div></div>
+    <div class="tile rv" style="--d:3"><div class="k">Resueltas por el asistente</div><div class="v" data-to="95" data-int="1" data-suf=" %">0 %</div><div class="s">139 de 146, sin nadie del equipo</div></div>
+    <div class="tile rv" style="--d:4"><div class="k">Pasadas a una persona</div><div class="v" data-to="7" data-int="1" data-suf="">0</div><div class="s">cocina, grupos y una queja</div></div>
+    <div class="tile rv" style="--d:5"><div class="k">Mesas reservadas</div><div class="v" data-to="41" data-int="1" data-suf="">0</div><div class="s">16 fuera de horario</div></div>
+    <div class="panel pres rv" style="--d:6"><h3>Próximas reservas <span>del asistente</span></h3><ul class="res" id="res"></ul></div>
+    <div class="panel pfaq rv" style="--d:7"><h3>Lo que más preguntan <span>en azul: no está en la web</span></h3><ul class="faq" id="faq"></ul></div>
+    <div class="panel pfal rv" style="--d:8"><h3>Lo que falta en la web <span class="cl">Para Click Lab</span></h3><ul class="falta" id="falta"></ul></div>
+  </div>
+  <button class="replay" data-replay>↻ Repetir escena (R)</button>
+</section>
+
+<section class="slide two" data-scene="fin" data-name="Cierre" data-c1="rgba(217,178,106,.22)" data-c2="rgba(63,134,191,.20)">
+  <div class="bigword" aria-hidden="true">Click Lab ✺ Nuus ✺ Click Lab</div>
+  <div class="copy">
+    <span class="eyebrow rv" style="--d:0">Click Lab × COMPOUND · marca blanca</span>
+    <h2>Vuestra marca. <em>Nuestro motor.</em></h2>
+    <div class="win big rv" style="--d:3"><div class="box"><div class="l">Reservas y peticiones de esta demo</div><div class="n" id="finTot" data-to="1541.60">+0,00 €</div></div><p class="side">Una mesa a medianoche, otra para hoy en inglés y una Navidad de empresa un domingo. Y dos casos delicados, ya con una persona.</p></div>
+    <div class="list rv" style="--d:5">
+      <div><b>95 %</b>Lo resuelve el asistente, con la web, la carta y los menús</div>
+      <div><b>0</b>Alérgenos, precios o condiciones inventados</div>
+      <div><b>4</b>Idiomas, los de la carta de Nuus: CA · ES · EN · FR</div>
+      <div><b>24/7</b>WhatsApp oficial · somos Meta Tech Provider</div>
+    </div>
+    <div class="endrow rv" style="--d:6"><a class="cta web" href="https://www.smart-compound.com/" target="_blank" rel="noopener">Conocer COMPOUND ↗</a><p class="fine">Ejemplo preparado por COMPOUND para Click Lab con la información pública de nuusrestaurant.com (10-dic-2026). No es un servicio oficial de Nuus Restaurant. Confirmar mesas al momento supone conectar el libro de reservas del restaurante; sin él, el asistente deja la petición completa y el equipo la confirma con un toque.</p></div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <figure class="ph p1"><img src="img/sala.jpg" alt=""></figure>
+    <figure class="ph p2"><img src="img/centro.jpg" alt=""></figure>
+    <figure class="ph p3"><img src="img/fachada.jpg" alt=""><figcaption>Hotel Atenea Port</figcaption></figure>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk"><span>VUESTRA MARCA ✺ NUESTRO MOTOR ✺ WHATSAPP OFICIAL ✺ CA · ES · EN · FR ✺ LO DELICADO, A UNA PERSONA ✺ CLICK LAB × COMPOUND ✺ </span><span>VUESTRA MARCA ✺ NUESTRO MOTOR ✺ WHATSAPP OFICIAL ✺ CA · ES · EN · FR ✺ LO DELICADO, A UNA PERSONA ✺ CLICK LAB × COMPOUND ✺ </span></div></div>
+</section>
+
+</main>
+
+<script>
+(() => {
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const deck = $('#deck');
+const slides = $$('section.slide');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPEED = REDUCED ? .35 : 1;
+const sleep = ms => new Promise(r => setTimeout(r, ms * SPEED));
+const eur = (v, d=2) => v.toLocaleString('es-ES', {minimumFractionDigits:d, maximumFractionDigits:d, useGrouping:'always'});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* precarga de fotos para que las tarjetas no salgan vacías */
+['logo.jpg','logo-blanco.png','comedor.jpg','mesa.jpg','plato.jpg','sala.jpg','centro.jpg','fachada.jpg'].forEach(f => { const i = new Image(); i.src = 'img/' + f; });
+
+/* titulares palabra a palabra */
+function splitWords(el){
+  let idx = 0;
+  const walk = node => {
+    [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)){ frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = p; s.style.transitionDelay = (idx++ * 60) + 'ms';
+          w.appendChild(s); frag.appendChild(w);
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1 && ch.tagName !== 'BR' && ch.namespaceURI !== 'http://www.w3.org/2000/svg'){ walk(ch); }
+    });
+  };
+  walk(el);
+}
+$$('.slide h1, .slide h2').forEach(splitWords);
+
+/* ---------- guiones ----------
+   Platos, precios, menús, horarios y condiciones: los que publica nuusrestaurant.com y sus PDF (10-dic-2026).
+   Nombres de clientes, conversaciones y cifras del panel: de ejemplo. */
+const ES = {st:'Cuenta de empresa', typ:'escribiendo…', on:'en línea'};
+const EN = {st:'Business account', typ:'typing…', on:'online'};
+const S = {
+ reserva: { start:'23:40', ui:ES, steps:[
+  {sys:'Jueves 10 dic', day:1},
+  {u:'Hola! Queríamos comer este sábado, seríamos 4. ¿Tenéis mesa?'},
+  {b:'¡Hola, Laura! 👋 Soy el asistente de Nuus. Te ayudo ahora mismo. ¿A qué hora os iría bien el sábado 12?'},
+  {u:'a las 14:00'},
+  {b:'Perfecto. Ese fin de semana tenemos menú especial, por si os apetece. También podéis pedir de la carta.'},
+  {card:{img:'img/mesa.jpg', k:'Menú de fin de semana · 11-13 dic', t:'35 € por persona · IVA incluido', items:['Canelón de bogavante con bechamel de trompetas de la muerte','Zarzuela de merluza, calamares y gambas','Crema catalana con barquillos'], s:'Pan y bebida incluidos: ½ agua, ½ botella de vino, cerveza o refresco.', btn:'Ver el menú completo'}},
+  {b:'¿Preferís interior, junto a los ventanales, o terraza? ¿Y hay alguna alergia o intolerancia en la mesa?'},
+  {u:'dentro, junto a la ventana. Mi madre no puede tomar marisco'},
+  {b:'Anotado: alergia al marisco. Va en la reserva para que cocina lo tenga en cuenta y te diga qué platos puede tomar.'},
+  {card:{k:'Tu reserva', t:'Sábado 12 dic · 14:00 · 4 personas', s:'Interior, junto a los ventanales (preferencia)\nAlergia al marisco → avisada a cocina\nA nombre de Laura', btn:'Confirmar la reserva', go:1}},
+  {wait:900},
+  {sys:'✅ Mesa reservada · sábado 12 · 14:00 · 4 personas', pay:1},
+  {fn:'webform'},
+  {b:'¡Hecho, Laura! Os esperamos en el Passeig Marítim, 324. El viernes te escribo para recordártelo 💛'},
+  {wait:1100},
+  {sys:'Viernes 11 dic', day:1, at:'19:00'},
+  {b:'¡Hola, Laura! Mañana a las 14:00 os esperamos en Nuus, 4 personas. ¿Seguís viniendo?'},
+  {card:{k:'Recordatorio', t:'Sábado 12 dic · 14:00 · 4 personas', btn:'✓ Sí, allí estaremos', btn2:'Cambiar o cancelar', go:1}},
+  {wait:700},
+  {u:'¡Sí! Allí estaremos 🙌'},
+  {sys:'Reserva confirmada · mesa lista en el panel'}
+ ]},
+ gluten: { start:'22:05', ui:ES, steps:[
+  {u:'Hola! El domingo venimos a comer y mi pareja es celíaca. ¿Qué tenéis sin gluten?'},
+  {b:'¡Hola, Marc! 😊 Te digo lo que nuestra carta marca sin gluten:'},
+  {fn:'gf'},
+  {card:{k:'Carta Nuus · sin gluten', t:'Lo que la carta marca sin gluten', items:[['Pan sin gluten','4,00 €'],['Coulant de chocolate con helado de vainilla · opción sin gluten','8,10 €'],['Macarrones de la carta infantil · hay sin gluten','10,00 €']], btn:'Ver la carta'}},
+  {b:'En los menús, el pan sin gluten lleva un suplemento de 0,50 €.'},
+  {b:'Del resto, la carta no detalla los alérgenos plato a plato. Con una celiaquía no te voy a suponer nada: le paso tu pregunta a cocina y te contestan ellos.'},
+  {fn:'carta'},
+  {u:'Vale, perfecto. Pues reservamos para 2 a las 14:00'},
+  {sys:'✅ Mesa para 2 · domingo 14:00 · celíaca, anotado', pay:1},
+  {sys:'→ Pregunta pasada a cocina · sin gluten · mesa de Marc', team:1},
+  {b:'Hecho, Marc. Cocina ya tiene tu pregunta y la nota va en la reserva. Te escriben por aquí antes del domingo.'}
+ ]},
+ grupo: { start:'22:15', ui:ES, steps:[
+  {sys:'Domingo 13 dic', day:1},
+  {u:'Buenas noches. Organizo la cena de Navidad de mi empresa, seríamos 24. ¿Tenéis algo?'},
+  {b:'¡Hola, Núria! Sí: tenemos cuatro menús de Navidad para empresas, todos con bebida, café, turrones y sala privada durante 3 horas.'},
+  {card:{k:'Menús de Navidad de empresa 2026', t:'Por persona · IVA incluido', items:[['Menú 1','53,00 €'],['Menú 2','56,00 €'],['Menú 3','59,00 €'],['Menú 4','62,50 €']], btn:'Ver los cuatro menús'}},
+  {b:'¿Qué día os iría bien? ¿Comida o cena?'},
+  {u:'Cena, el martes 22. El menú 2 tiene buena pinta'},
+  {fn:'tk', k:[0,1,2,3]},
+  {b:'Buena elección: el Menú 2 lleva, por ejemplo, morro de bacalao con guiso de alcachofas y setas. ¿Hay alguna dieta o alergia en el grupo?'},
+  {u:'2 vegetarianos y una persona intolerante a la lactosa'},
+  {fn:'tk', k:[4]},
+  {b:'Anotado. Dos cosas que conviene saber ya: para confirmar se pide un depósito del 25 %, y 7 días antes hay que decir cuántos toman pescado y cuántos carne. Te lo recordaré.'},
+  {fn:'tk', k:[5,6]},
+  {b:'Convenciones y Banquetes atiende de lunes a viernes, de 8 a 16 h. Mañana a las 8:00 tendrán tu petición entera, sin que tengas que repetir nada.'},
+  {sys:'→ Petición resumida para Convenciones y Banquetes', team:1, pay:1},
+  {fn:'tkdone'}
+ ]},
+ idiomas: { start:'18:10', ui:EN, steps:[
+  {fn:'lang', k:0}, {wait:450}, {fn:'lang', k:1}, {wait:450}, {fn:'lang', k:2}, {wait:450}, {fn:'lang', k:3}, {wait:500},
+  {u:"Hi! We're staying at the Atenea Port. Can we have dinner at Nuus tonight? Two of us"},
+  {b:"Hi Emma! 😊 Of course. Tonight we serve our Special Daily Menu at €32: starter, main course and dessert."},
+  {card:{img:'img/comedor.jpg', k:"Special Daily Menu · €32", t:'VAT included', items:['« Escudella » and traditional pot meat','Sea bream fillets with cava sauce','Chocolate coulant with nougat cream'], s:'Bread and a drink included.', btn:'See the full menu'}},
+  {b:'And as hotel guests you get 10% off dinner, Sunday to Thursday. What time suits you?'},
+  {u:'Perfect! 8:30pm please'},
+  {card:{k:'Your booking', t:'Tonight · 20:30 · 2 people', s:'Hotel guests · 10% off dinner', btn:'Confirm', go:1}},
+  {wait:900},
+  {sys:'✅ Table booked · tonight 20:30 · 2 people', pay:1},
+  {b:'Done, Emma! See you tonight at 8:30. Enjoy your stay by the sea 🌊'}
+ ]},
+ queja: { start:'16:50', ui:ES, steps:[
+  {u:'Hoy hemos comido 6 en vuestro restaurante y, la verdad, muy decepcionados. El arroz caldoso de bogavante llegó tibio y esperamos casi una hora.'},
+  {b:'Jordi, lo siento mucho. Gracias por contárnoslo: no es lo que queremos que viváis en Nuus.'},
+  {b:'Esto lo tiene que ver una persona. Le paso ahora mismo tu mensaje al responsable, con todos los detalles, para que te escriba hoy.'},
+  {fn:'tk', k:[0,1,2]},
+  {u:'Vale. Otras veces hemos venido y genial, por eso me ha sabido mal'},
+  {fn:'tk', k:[3,4]},
+  {b:'Lo entiendo, y se lo digo también. Gracias por la paciencia, Jordi.'},
+  {sys:'→ Pasado al responsable · prioridad alta', team:1, pay:1},
+  {fn:'tkdone'},
+  {wait:1300},
+  {sys:'El responsable de Nuus se ha unido a la conversación'}
+ ]}
+};
+const TOTALS = { reserva:140, grupo:1344, idiomas:57.60 };
+const got = {};
+
+/* ---------- motor del chat ---------- */
+/* ?preview=1 · para incrustarla: avanza sola y vuelve a empezar, como un vídeo */
+const PREVIEW = /[?&]preview=1(&|$)/.test(location.search);
+if (PREVIEW) document.documentElement.classList.add('preview');
+let runId = 0, cur = -1, nav = 0, auto = PREVIEW;
+const prog = $('#prog i');
+const setProg = f => { prog.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; };
+function clock(sec){ const [h,m] = sec._t.split(':').map(Number); sec._k = (sec._k||0) + (Math.random() < .55 ? 0 : 1); const t = h*60 + m + sec._k; return String(Math.floor(t/60) % 24).padStart(2,'0') + ':' + String(t % 60).padStart(2,'0'); }
+/* se desplaza el propio chat, nunca la página (scrollIntoView arrastraba a quien la incrusta) */
+function scroll(chat){ requestAnimationFrame(() => chat.scrollTo({top:chat.scrollHeight, behavior:'smooth'})); setTimeout(() => { if (chat.scrollHeight - chat.scrollTop - chat.clientHeight > 4) chat.scrollTo({top:chat.scrollHeight, behavior:'smooth'}); }, 500); }
+function bubble(chat, cls, text, sec){ const d = document.createElement('div'); d.className = 'b ' + cls; d.textContent = text; const t = document.createElement('span'); t.className = 't'; t.textContent = clock(sec); d.appendChild(t); chat.appendChild(d); scroll(chat); }
+function card(chat, c){
+  const d = document.createElement('div'); d.className = 'card';
+  const items = c.items ? '<ul>' + c.items.map(it => Array.isArray(it) ? `<li><span>${esc(it[0])}</span><b>${esc(it[1])}</b></li>` : `<li><span>${esc(it)}</span></li>`).join('') + '</ul>' : '';
+  d.innerHTML = (c.img ? `<img src="${c.img}" alt="">` : '') + `<div class="cb">${c.k ? `<div class="ck">${esc(c.k)}</div>` : ''}<div class="ct">${esc(c.t)}</div>${items}${c.s ? `<div class="cs">${esc(c.s)}</div>` : ''}${c.p ? `<div class="cp">${esc(c.p)}</div>` : ''}</div><div class="btn${c.go ? ' go' : ''}">${esc(c.btn)}</div>` + (c.btn2 ? `<div class="btn alt">${esc(c.btn2)}</div>` : '');
+  chat.appendChild(d); scroll(chat); const im = d.querySelector('img'); if (im) im.onload = () => scroll(chat);
+}
+function sys(chat, st){ const d = document.createElement('div'); d.className = 'sys' + (st.team ? ' team' : st.pay ? ' pay' : st.day ? ' day' : ''); d.textContent = st.sys; chat.appendChild(d); scroll(chat); }
+
+async function play(i){
+  const sec = slides[i], name = sec.dataset.scene, id = ++runId;
+  const alive = () => id === runId;
+  const w = async ms => { await sleep(ms); return alive(); };
+  resetScene(sec); setProg(0);
+  if (name === 'hero'){ const ok = await w(4200); if (ok) setProg(1); return ok; }
+  if (name === 'fin'){ finale(sec, w); setProg(1); return false; }
+  if (name === 'panel') return playApp(sec, w);
+  const sc = S[name]; if (!sc) return false;
+  const chat = $('.chat', sec), st0 = $('.st', sec), ui = sc.ui || ES;
+  sec._t = sc.start; sec._k = 0;
+  const typing = async ms => {
+    const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+    chat.appendChild(t); scroll(chat); st0.textContent = ui.typ; st0.classList.add('typ');
+    const ok = await w(ms); t.remove(); if (ok){ st0.textContent = ui.on; st0.classList.remove('typ'); } return ok;
+  };
+  if (!await w(650)) return false;
+  const n = sc.steps.length; let k = 0;
+  for (const st of sc.steps){
+    if (!alive()) return false;
+    if (st.wait){ if (!await w(st.wait)) return false; }
+    else if (st.fn){ if (!await FN[st.fn](sec, st, w)) return false; }
+    else if (st.notif){ const nt = $('.notif', sec); nt.innerHTML = `<div class="ic">✆</div><div class="tx"><b>${esc(st.notif[0])}</b>${esc(st.notif[1])}</div>`; nt.classList.add('show'); const ok = await w(1900); if (alive()) nt.classList.remove('show'); if (!ok) return false; }
+    else if (st.b){ if (!await typing(Math.min(700 + st.b.length * 14, 1700))) return false; bubble(chat, 'in', st.b, sec); if (!await w(650)) return false; }
+    else if (st.u){ if (!await w(500)) return false; bubble(chat, 'out', st.u, sec); if (!await w(700)) return false; }
+    else if (st.card){ if (!await typing(650)) return false; card(chat, st.card); if (!await w(st.card.go ? 1000 : 1200)) return false; }
+    else if (st.sys){ if (st.at){ sec._t = st.at; sec._k = 0; } sys(chat, st); if (!await w(st.day ? 500 : 750)) return false; }
+    if (st.pay) win(sec);
+    setProg(++k / n);
+  }
+  return true;
+}
+function resetScene(sec){
+  const chat = $('.chat', sec); if (chat) chat.innerHTML = '';
+  const nm = sec.dataset.scene, ui = (S[nm] && S[nm].ui) || ES;
+  const st0 = $('.st', sec); if (st0){ st0.textContent = ui.st; st0.classList.remove('typ'); }
+  $$('.win', sec).forEach(wn => { wn.classList.remove('done'); const n = $('.n', wn); n.textContent = fmtN(n, 0); });
+  $$('.webform, .carta, .ticket', sec).forEach(el => el.classList.remove('done'));
+  $$('.carta li.gf', sec).forEach(li => li.classList.remove('on'));
+  $$('.ticket li', sec).forEach(li => li.classList.remove('show'));
+  $$('.ticket .sent', sec).forEach(s => s.textContent = s.dataset.a);
+  $$('.langs li', sec).forEach(li => li.classList.remove('show'));
+  $$('.notif', sec).forEach(n => n.classList.remove('show'));
+}
+function fmtN(n, v){ const d = n.dataset.int ? 0 : 2; const pre = n.dataset.pre !== undefined ? n.dataset.pre : (n.dataset.int ? '' : '+'); const suf = n.dataset.suf !== undefined ? n.dataset.suf : ' €'; return pre + eur(v, d) + suf; }
+function count(n, to, ms=1300, from=0){ const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / ms); const e = 1 - Math.pow(1 - k, 3); n.textContent = fmtN(n, from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function win(sec){
+  const wn = $('.win', sec); if (!wn || wn.classList.contains('done')) return;
+  wn.classList.add('done'); const n = $('.n', wn); count(n, parseFloat(n.dataset.to)); burst($('.box', wn));
+  const name = sec.dataset.scene; if (TOTALS[name] !== undefined && !got[name]){ got[name] = TOTALS[name]; updatePot(); }
+}
+let potShown = 0;
+function updatePot(){
+  const to = Object.values(got).reduce((a, b) => a + b, 0); const el = $('#potv'), pot = $('#pot'), from = potShown; potShown = to;
+  const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1000); el.textContent = eur(from + (to - from) * (1 - Math.pow(1 - k, 3))) + ' €'; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  pot.classList.add('hit'); setTimeout(() => pot.classList.remove('hit'), 450);
+}
+function burst(el, n=24){ const r = el.getBoundingClientRect(); const cx = r.left + r.width/2, cy = r.top + r.height/2; for (let i = 0; i < n; i++){ const p = document.createElement('span'); p.className = 'burst'; const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 130; p.style.left = cx + 'px'; p.style.top = cy + 'px'; p.style.background = ['#D9B26A','#4F93C9','#F4EEE4','#B8904A','#E4D5BE'][i % 5]; document.body.appendChild(p); p.animate([{transform:'translate(0,0) rotate(0deg)', opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px) rotate(${360*Math.random()}deg)`, opacity:0}], {duration:900 + Math.random()*500, easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => p.remove(); } }
+
+const FN = {
+  async webform(sec, st, w){ const f = $('.webform', sec); if (f){ f.classList.add('done'); burst(f, 14); } return w(400); },
+  async gf(sec, st, w){ for (const li of $$('.carta li.gf', sec)){ li.classList.add('on'); if (!await w(260)) return false; } return true; },
+  async carta(sec, st, w){ const c = $('.carta', sec); if (c) c.classList.add('done'); return w(300); },
+  async tk(sec, st, w){ const li = $$('.ticket li', sec); for (const k of st.k){ if (li[k]) li[k].classList.add('show'); if (!await w(260)) return false; } return true; },
+  async tkdone(sec, st, w){ const t = $('.ticket', sec); if (t){ t.classList.add('done'); const s = $('.sent', t); s.textContent = s.dataset.b; } return w(500); },
+  async lang(sec, st, w){ const li = $$('.langs li', sec)[st.k]; if (li) li.classList.add('show'); return w(250); }
+};
+
+/* ---------- el panel (una semana de diciembre, datos de ejemplo) ---------- */
+const RES = [
+  ['Hoy · 20:30','Emma · 2 pers. · interior','Huésped del hotel · −10 % · en inglés'],
+  ['Sáb · 14:00','Laura · 4 pers. · ventanales','Alergia al marisco → cocina', 1],
+  ['Dom · 14:00','Marc · 2 pers.','Celíaca → cocina', 1],
+  ['Mar 22 · 21:00','Núria · 24 pers. · sala privada','Navidad de empresa · Menú 2 → Banquetes'],
+  ['Jue 31 · cena','Pere · 2 pers.','Nochevieja · 160 € · pago antes del 15 dic']
+];
+const FAQ = [
+  ['Menú de fin de semana', 31],
+  ['Sin gluten y alérgenos', 22, 1],
+  ['Horario de cocina', 19, 1],
+  ['Nochevieja · 160 €', 16],
+  ['Parking', 12, 1],
+  ['Menú infantil', 9]
+];
+const FALTA = [
+  ['Horario de cocina','Google lo tiene; la web no lo publica en ninguna página'],
+  ['Alérgenos plato a plato','La carta solo dice «consulte a nuestro personal»'],
+  ['Reservar para hoy','El formulario tarda hasta 24 h y no admite el mismo día; Google enlaza ahí'],
+  ['Parking','Ninguna mención en toda la web'],
+  ['Navidades de 2024 y 2025','Sus PDF siguen en «Ofertes i Promocions», junto a los de 2026']
+];
+const FMAX = Math.max(...FAQ.map(f => f[1]));
+async function playApp(sec, w){
+  const res = $('#res'), faq = $('#faq'), fal = $('#falta'); res.innerHTML = ''; fal.innerHTML = '';
+  faq.innerHTML = FAQ.map(f => `<li${f[2] ? ' class="gap"' : ''}><span>${esc(f[0])}</span><b>${f[1]}</b><i></i></li>`).join('');
+  $$('.tile .v', sec).forEach(n => n.textContent = fmtN(n, 0));
+  if (!await w(700)) return false;
+  $$('.tile .v', sec).forEach(n => count(n, parseFloat(n.dataset.to), 1800));
+  $$('#faq li', sec).forEach((li, i) => setTimeout(() => li.style.setProperty('--w', (FAQ[i][1] / FMAX * 100) + '%'), (300 + i * 160) * SPEED));
+  const n = Math.max(RES.length, FALTA.length);
+  for (let k = 0; k < n; k++){
+    if (RES[k]){ const r = RES[k], li = document.createElement('li'); if (r[3]) li.className = 'w'; li.innerHTML = `<span class="h">${esc(r[0])}</span><span class="p">${esc(r[1])}</span><span class="n">${esc(r[2])}</span>`; res.appendChild(li); }
+    if (FALTA[k]){ const f = FALTA[k], li = document.createElement('li'); li.innerHTML = `<span>${esc(f[0])}<small>${esc(f[1])}</small></span>`; fal.appendChild(li); }
+    setProg((k + 1) / n);
+    if (!await w(1000)) return false;
+  }
+  return true;
+}
+async function finale(sec, w){
+  if (!await w(900)) return;
+  const n = $('#finTot'); $('.win', sec).classList.add('done'); count(n, parseFloat(n.dataset.to), 1800); burst($('.box', sec), 40);
+  if (Object.keys(got).length < Object.keys(TOTALS).length){ Object.assign(got, TOTALS); updatePot(); }
+}
+
+/* ---------- navegación ---------- */
+const dots = $('#dots');
+slides.forEach((s, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', s.dataset.name); b.innerHTML = `<span>${esc(s.dataset.name)}</span>`; b.onclick = () => go(i); dots.appendChild(b); });
+const bg = $('#bg');
+function go(i){ i = Math.max(0, Math.min(slides.length - 1, i)); nav = i; deck.scrollTo({top:slides[i].offsetTop, behavior:'smooth'}); }
+function setCur(i){
+  if (i === cur) return; cur = i; nav = i;
+  $$('#dots button').forEach((b, k) => b.classList.toggle('on', k === i));
+  slides.forEach((s, k) => s.classList.toggle('in', k === i));
+  const s = slides[i]; bg.style.setProperty('--c1', s.dataset.c1); bg.style.setProperty('--c2', s.dataset.c2);
+  play(i).then(done => { if (done && auto && cur === i) setTimeout(() => { if (auto && cur === i) go(i + 1); }, 2600); });
+  if (PREVIEW && i === slides.length - 1) setTimeout(() => { if (cur === i){ nav = 0; deck.scrollTo({top:0, behavior:'instant'}); } }, 9000);
+}
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .55) setCur(slides.indexOf(e.target)); }); }, {root:deck, threshold:[.55, .8]});
+slides.forEach(s => io.observe(s));
+function replay(){ if (cur < 0) return; const i = cur; cur = -1; setCur(i); }
+function setAuto(v){ auto = v; const b = $('#bAuto'); b.classList.toggle('on', v); b.textContent = v ? '❚❚ Automático' : '▶ Automático'; if (v) replay(); }
+function fullscreen(){ const d = document; if (!d.fullscreenElement) d.documentElement.requestFullscreen?.().catch(() => {}); else d.exitFullscreen?.(); }
+$('#bAuto').onclick = e => { e.currentTarget.blur(); setAuto(!auto); };
+$('#bFs').onclick = e => { e.currentTarget.blur(); fullscreen(); };
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); go(nav + 1); }
+  else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); go(nav - 1); }
+  else if (e.key === 'r' || e.key === 'R'){ replay(); }
+  else if (e.key === 'a' || e.key === 'A'){ setAuto(!auto); }
+  else if (e.key === 'f' || e.key === 'F'){ fullscreen(); }
+  else if (e.key === 'Home'){ e.preventDefault(); go(0); } else if (e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+});
+$$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+$$('[data-replay]').forEach(b => b.onclick = e => { e.currentTarget.blur(); replay(); });
+addEventListener('pointermove', e => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  document.documentElement.style.setProperty('--mx', x.toFixed(3)); document.documentElement.style.setProperty('--my', y.toFixed(3));
+  $$('.phone').forEach(p => { p.style.setProperty('--ry', (-10 + x * 16) + 'deg'); p.style.setProperty('--rx', (4 - y * 10) + 'deg'); });
+});
+/* si Chrome congeló la pestaña en segundo plano, al volver se repite la escena */
+document.addEventListener('visibilitychange', () => { if (!document.hidden) replay(); });
+
+requestAnimationFrame(() => requestAnimationFrame(() => setCur(0)));
+})();
+</script>
+</body>
+</html>
